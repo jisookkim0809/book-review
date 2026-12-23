@@ -14,6 +14,38 @@
 - 로딩·에러·빈 상태를 한 가지 방식으로 처리했습니다.
 - GitHub에 코드를 올리고 Vercel에 배포했습니다.
 
+## Supabase를 선택한 이유와 어려웠던 점
+
+**선택한 이유**
+
+- 책 리뷰는 항목(제목, 저자, 별점, 감상)이 정해져 있어 표 형태의 DB가 잘 맞았습니다.
+- 서버를 직접 만들지 않고 `supabase-js`로 CRUD를 할 수 있었습니다.
+- 무료 요금제로 학습용 서비스를 만들 수 있었습니다.
+
+**어려웠던 점과 해결**
+
+| 어려웠던 점 | 해결 |
+| --- | --- |
+| 연결 안내 화면이 Next.js 기준이라 환경변수 이름이 달랐습니다. | Vite에서 읽을 수 있는 `VITE_`로 시작하는 이름으로 설정했습니다. |
+| 새 표는 권한을 주지 않으면 API로 접근하지 못할 수 있었습니다. | `schema.sql`에 RLS 정책과 `GRANT` 문을 함께 작성했습니다. |
+| 로컬의 `.env.local`은 GitHub와 배포 서버에 올라가지 않습니다. | Vercel의 Environment Variables에 값을 따로 등록했습니다. |
+
+## 배포 환경 CRUD 동작 확인
+
+https://book-review-nu-rouge.vercel.app 에서 확인한 화면입니다.
+
+### 1. 등록
+
+![등록 성공](docs/create.png)
+
+### 2. 수정
+
+![수정 성공](docs/update.png)
+
+### 3. 삭제
+
+![삭제 성공](docs/delete.png)
+
 ## 기술 스택
 
 React 19, React Router 8, Supabase, Vite, CSS, Vercel
@@ -76,4 +108,7 @@ src/
 ## 참고
 
 학습용으로 로그인 없이 만들었습니다. 그래서 누구나 수정·삭제할 수 있으니 개인정보는 입력하지 않습니다.
+<<<<<<< HEAD
 
+=======
+>>>>>>> 05d5871 (add CRUD screenshots and Supabase notes)
