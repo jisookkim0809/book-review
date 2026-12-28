@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { useLocation } from 'react-router'
 import { useItems } from '../hooks/useItems'
 import StateView from '../components/StateView'
@@ -13,11 +13,16 @@ export default function ItemsPage() {
   const [rating, setRating] = useState(0)
   const notice = useLocation().state?.notice
 
-  // 계산으로 얻을 수 있는 값은 state로 만들지 않는다
-  const filtered = items.filter(
-    (item) =>
-      item.title.toLowerCase().includes(keyword.toLowerCase()) &&
-      (rating === 0 || item.rating === rating),
+  // 계산으로 얻을 수 있는 값은 state로 만들지 않는다.
+  // useMemo: 목록, 검색어, 별점이 바뀔 때만 다시 거른다.
+  const filtered = useMemo(
+    () =>
+      items.filter(
+        (item) =>
+          item.title.toLowerCase().includes(keyword.toLowerCase()) &&
+          (rating === 0 || item.rating === rating),
+      ),
+    [items, keyword, rating],
   )
 
   return (

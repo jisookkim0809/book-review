@@ -1,7 +1,10 @@
 import { NavLink, Outlet, useLocation } from 'react-router'
+import { useAuth } from '../hooks/useAuth'
+import Button from './Button'
 
 export default function Layout() {
   const { pathname } = useLocation()
+  const { user, signOut } = useAuth()
 
   return (
     <>
@@ -11,6 +14,11 @@ export default function Layout() {
           <NavLink to="/" end>홈</NavLink>
           <NavLink to="/items" end>목록</NavLink>
           <NavLink to="/items/new">새 리뷰</NavLink>
+          {user ? (
+            <Button onClick={signOut}>로그아웃</Button>
+          ) : (
+            <NavLink to="/login">로그인</NavLink>
+          )}
         </nav>
       </header>
       <main>

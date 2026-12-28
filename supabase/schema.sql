@@ -7,10 +7,13 @@ create table public.reviews (
   created_at timestamptz not null default now()
 );
 
--- 로그인 없는 학습용: 누구나 읽고 쓸 수 있다. 개인정보는 넣지 말 것.
+-- 누구나 읽을 수 있고, 로그인한 사용자만 쓰고 고치고 지울 수 있다.
 alter table public.reviews enable row level security;
-create policy "public crud" on public.reviews
-  for all to anon using (true) with check (true);
+create policy "public read" on public.reviews
+  for select to anon using (true);
+create policy "login crud" on public.reviews
+  for all to authenticated using (true) with check (true);
 
 -- 새 Supabase 프로젝트는 이 GRANT가 없으면 "permission denied"가 난다.
-grant select, insert, update, delete on public.reviews to anon;
+grant select on public.reviews to anon;
+grant select, insert, update, delete on public.reviews to authenticated;

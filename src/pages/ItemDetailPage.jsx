@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate, useParams } from 'react-router'
+import { useAuth } from '../hooks/useAuth'
 import { useItemDetail } from '../hooks/useItemDetail'
 import { deleteItem } from '../lib/itemsApi'
 import StateView from '../components/StateView'
@@ -10,6 +11,7 @@ import ErrorState from '../components/ErrorState'
 export default function ItemDetailPage() {
   const { id } = useParams()
   const navigate = useNavigate()
+  const { user } = useAuth()
   const notice = useLocation().state?.notice
   const { item, loading, error, reload } = useItemDetail(id)
   const [deleting, setDeleting] = useState(false)
@@ -37,10 +39,14 @@ export default function ItemDetailPage() {
             <p className="content">{item.content}</p>
           </Card>
           {deleteFailed && <ErrorState message="삭제에 실패했습니다. 다시 시도하세요." />}
-          <Link to={`/items/${id}/edit`}>수정</Link>{' '}
-          <Button variant="danger" onClick={handleDelete} disabled={deleting}>
-            {deleting ? '삭제 중...' : '삭제'}
-          </Button>
+          {user && (
+            <>
+              <Link to={`/items/${id}/edit`}>수정</Link>{' '}
+              <Button variant="danger" onClick={handleDelete} disabled={deleting}>
+                {deleting ? '삭제 중...' : '삭제'}
+              </Button>
+            </>
+          )}
         </>
       )}
     </StateView>
